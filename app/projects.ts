@@ -7,6 +7,7 @@ type Project = {
   summary: string;
   description: string;
   stack: string[];
+  url?: string;
   screenshots: Screenshot[];
 };
 

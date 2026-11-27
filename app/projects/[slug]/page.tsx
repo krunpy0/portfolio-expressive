@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLink, github, InnerPage, ProjectPreview } from "../../portfolio";
+import { ArrowLink, github, InnerPage } from "../../portfolio";
 import { projects } from "../../projects";
+import { DetailMedia } from "./detail-media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,16 +32,16 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <InnerPage title={project.title} page="project">
-      <div className="detail-media">
-        <ProjectPreview project={project} />
-        <ProjectPreview project={project} secondary />
-      </div>
+      <DetailMedia project={project} />
       <div className="detail-description">
         <p>{project.description}</p>
         <ul aria-label="Project stack">
           {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
         </ul>
-        <ArrowLink href={`${github}/${project.slug}`}>GitHub</ArrowLink>
+        <div className="detail-links">
+          {project.url && <ArrowLink href={project.url}>Visit</ArrowLink>}
+          <ArrowLink href={`${github}/${project.slug}`}>GitHub</ArrowLink>
+        </div>
       </div>
       <nav className="page-links" aria-label="Project navigation">
         <ArrowLink href="/">Home</ArrowLink>

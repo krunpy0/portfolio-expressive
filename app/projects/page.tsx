@@ -18,7 +18,7 @@ export default function Projects() {
                 <h2><Link href={`/projects/${project.slug}`}>{project.title}</Link></h2>
                 <p>{project.summary}</p>
                 <div className="row-links">
-                  <Link href={`/projects/${project.slug}`} aria-label={`Read more about ${project.title}`}>Read more</Link>
+                  {project.url && <a href={project.url} aria-label={`Visit ${project.title}`}>Visit</a>}
                   <a href={`${github}/${project.slug}`} aria-label={`${project.title} on GitHub`}>GitHub</a>
                 </div>
               </div>
