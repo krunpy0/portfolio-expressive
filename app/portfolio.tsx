@@ -42,7 +42,7 @@ export function Profile({ page }: { page: "/" | "/projects" | "/about" | "projec
         ))}
       </nav>
       {page === "/projects" ? (
-        <p>this is all of my projects. this page will change constantly</p>
+        <p>i update this list as i work on new projects.</p>
       ) : (
         <div className="profile-art" aria-hidden="true">
           <Image src={publicAsset("/art/web-badge.png")} alt="" width={237} height={32} />

@@ -13,7 +13,7 @@ export default function Home() {
         <header className="home-header">
           <h1 className="masthead" aria-label="krunpy">krunp<strong aria-hidden="true">yyyyyyyyyy</strong></h1>
           <div className="home-intro">
-            <p>full-stack web dev. i have some pretty cool projects.<br className="desktop-break" /> check them out. please</p>
+            <p>full-stack web dev.<br className="desktop-break" /> here are a couple of my projects.</p>
             <nav className="home-links" aria-label="Social links">
               <ArrowLink href={github}>github</ArrowLink>
             </nav>

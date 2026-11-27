@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "krunpy", template: "%s · krunpy" },
-  description: "Full-stack web development and selected projects by krunpy.",
+  description: "Web projects by krunpy, including Moodila and Company Search.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

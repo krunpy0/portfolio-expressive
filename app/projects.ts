@@ -15,8 +15,8 @@ const moodila: Project = {
   slug: "moodila",
   title: "Moodila",
   label: "mood journal",
-  summary: "A private mood tracker and micro-journal for you and your close circle.",
-  description: "Moodila is a self-hosted journal for logging how you feel, keeping notes, and seeing patterns over time. Entries are private by default. When you want to share a day, you choose which friends can see it.",
+  summary: "A private mood journal with the option to share entries with friends.",
+  description: "Moodila is a self-hosted journal where you can record how you feel and leave a note. Over time, you can look back for patterns in your moods. Entries are private by default, and you can choose which friends can see a day you share.",
   stack: ["Go (Gin)", "React", "PostgreSQL", "S3-compatible storage"],
   screenshots: [
     { src: "/projects/moodila-home.png", alt: "Moodila dashboard with mood logging and recent entries" },
@@ -28,8 +28,8 @@ const companySearch: Project = {
   slug: "company-search",
   title: "Company Search",
   label: "company research",
-  summary: "Search Russian companies by name or registration number and explore public records with an AI assistant.",
-  description: "Company Search brings public company records into a single workspace. Look up an organization by name, INN, or OGRN, then use the chat assistant to ask follow-up questions about the available data and its sources.",
+  summary: "Look up Russian companies by name, INN, or OGRN and ask an AI assistant about their public records.",
+  description: "Search by company name, tax ID (INN), or registration number (OGRN) to see a company’s public records in one place. You can ask follow-up questions in the chat, including where the data came from.",
   stack: ["Go (Gin)", "Next.js", "PostgreSQL"],
   screenshots: [
     { src: "/projects/company-landing.png", alt: "Company Search landing page design with company lookup" },
@@ -46,7 +46,7 @@ export const projects: [Project, ...Project[]] = [
     slug: "min-messenger",
     title: "Min Messenger",
     label: "real-time messaging",
-    summary: "A small real-time messenger built while working through The Odin Project.",
+    summary: "A small real-time chat app I built while working through The Odin Project.",
     description: "I built Min Messenger to learn how a full-stack chat app fits together. Socket.IO handles live messages, PostgreSQL stores application data through Prisma, and an S3-compatible bucket holds uploads.",
     stack: ["React", "Express", "Socket.IO", "PostgreSQL", "Prisma", "S3"],
     screenshots: [
@@ -58,8 +58,8 @@ export const projects: [Project, ...Project[]] = [
     slug: "paracorpse",
     title: "Paracorpse",
     label: "band website",
-    summary: "A website for the band Paracorpse with news, a band profile, and recruitment information.",
-    description: "Paracorpse opens with a scroll-driven intro and moves into news and band information. The project also includes a recruitment section and an admin interface for managing site content.",
+    summary: "The Paracorpse website has band news, a profile, and information on how to join.",
+    description: "The intro animates as you scroll. Further down, you can read the news, learn about the band, or find out how to join. An admin panel lets you update the site’s content.",
     stack: ["React", "TypeScript", "Vite"],
     screenshots: [
       { src: "/projects/paracorpse-hero.png", alt: "Paracorpse site hero artwork" },

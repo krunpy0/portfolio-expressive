@@ -8,7 +8,7 @@ export default function About() {
     <InnerPage title="About me" page="/about">
       <div className="about-copy">
         <p>hi, i’m krunpy. i’m a full-stack web developer.</p>
-        <p>I’ve built a private mood journal, a real-time messenger, a company lookup tool, and a website for a band.</p>
+        <p>I built Moodila, a private mood journal, and made Min Messenger while working through The Odin Project. I’ve also built a tool for looking up Russian companies and a website for the band Paracorpse.</p>
         <Stack />
       </div>
       <nav className="page-links" aria-label="More about krunpy">
