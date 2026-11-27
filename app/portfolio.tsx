@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import type { Project } from "./projects";
 
 export const github = "https://github.com/krunpy0";
+export const telegram = "https://t.me/krunpy";
+export const email = "maksimglinin17984@gmail.com";
+export const discord = "@dolbaeb6.w";
 
 export function publicAsset(path: string) {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -16,9 +19,9 @@ const navigation = [
 ];
 
 const stack = [
-  { label: "backend", tools: ["Go (Gin)", "NodeJS", "ExpressJS"] },
-  { label: "frontend", tools: ["TypeScript", "React", "NextJS"] },
-  { label: "databases", tools: ["Postgres", "Prisma ORM"] },
+  { label: "backend", tools: ["Go (Gin)", "Node.js", "Express"] },
+  { label: "frontend", tools: ["TypeScript", "React", "Next.js"] },
+  { label: "databases", tools: ["PostgreSQL", "Prisma"] },
 ];
 
 export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {

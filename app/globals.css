@@ -62,8 +62,6 @@ a:focus-visible {
 }
 
 .home-collage img {
-  width: 100%;
-  height: max(100%, 982px);
   object-fit: cover;
   object-position: right top;
 }
@@ -94,13 +92,24 @@ a:focus-visible {
 
 .home-intro {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 29%);
+  grid-template-columns: 1fr minmax(0, 38%);
   gap: 16px;
   min-height: 84px;
   margin-top: 16px;
 }
 
-.home-links { padding-top: 10px; }
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 6px 16px;
+  padding-top: 4px;
+}
+
+.contact-handle {
+  color: #4e4e4e;
+  white-space: nowrap;
+}
 
 .home-grid {
   display: grid;
@@ -429,6 +438,22 @@ a:focus-visible {
   gap: 22px;
   max-width: 980px;
   padding-bottom: 28px;
+}
+
+.contacts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 761px) {
+  .projects-grid .profile {
+    position: sticky;
+    top: 32px;
+  }
 }
 
 @media (max-width: 1050px) {

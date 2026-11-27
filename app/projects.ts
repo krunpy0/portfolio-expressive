@@ -18,6 +18,7 @@ const moodila: Project = {
   summary: "A private mood journal with the option to share entries with friends.",
   description: "Moodila is a self-hosted journal where you can record how you feel and leave a note. Over time, you can look back for patterns in your moods. Entries are private by default, and you can choose which friends can see a day you share.",
   stack: ["Go (Gin)", "React", "PostgreSQL", "S3-compatible storage"],
+  url: "https://moodila.krunpy.ru",
   screenshots: [
     { src: "/projects/moodila-home.png", alt: "Moodila dashboard with mood logging and recent entries" },
     { src: "/projects/moodila-calendar.png", alt: "Moodila calendar with a month of mood entries" },
@@ -61,6 +62,7 @@ export const projects: [Project, ...Project[]] = [
     summary: "The Paracorpse website has band news, a profile, and information on how to join.",
     description: "The intro animates as you scroll. Further down, you can read the news, learn about the band, or find out how to join. An admin panel lets you update the site’s content.",
     stack: ["React", "TypeScript", "Vite"],
+    url: "https://krunpy0.github.io/paracorpse/",
     screenshots: [
       { src: "/projects/paracorpse-hero.png", alt: "Paracorpse site hero artwork" },
     ],
