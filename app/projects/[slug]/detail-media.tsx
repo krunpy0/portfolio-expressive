@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ProjectPreview, publicAsset } from "../../portfolio";
+import { publicAsset } from "../../portfolio";
 import type { Project } from "../../projects";
 
 export function DetailMedia({ project }: { project: Project }) {
@@ -51,16 +51,15 @@ export function DetailMedia({ project }: { project: Project }) {
 
   const activeScreenshot = activeIndex !== null ? screenshots[activeIndex] : null;
 
+  if (screenshots.length === 0) {
+    return null;
+  }
+
   return (
     <>
-      <div className="detail-media">
-        {[0, 1].map((index) => {
-          const screenshot = screenshots[index];
+      <div className={`detail-media${screenshots.length === 1 ? " is-single" : ""}`}>
+        {screenshots.map((screenshot, index) => {
           const isSecondary = index === 1;
-
-          if (!screenshot) {
-            return <ProjectPreview key={index} project={project} secondary={isSecondary} />;
-          }
 
           return (
             <button

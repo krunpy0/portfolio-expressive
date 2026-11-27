@@ -231,25 +231,6 @@ a:focus-visible {
   border: 0;
 }
 
-.project-art {
-  height: 100%;
-  min-height: 120px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .6em;
-  padding: clamp(16px, 4vw, 54px);
-  background: #f1f1f1;
-  color: var(--accent);
-  font-size: clamp(14px, 1.4vw, 21px);
-}
-
-.project-art strong {
-  color: var(--ink);
-  font-size: clamp(20px, 2.85vw, 43px);
-  line-height: 1.08;
-}
-
 .projects-page, .inner-page { padding: 47px var(--gutter) 30px; }
 .projects-title { margin: 0 0 30px clamp(0px, 4.23vw, 64px); }
 
@@ -268,6 +249,8 @@ a:focus-visible {
   padding: 10px 12px 19px clamp(0px, 4.23vw, 64px);
   border-bottom: 1px solid var(--ink);
 }
+
+.project-row.is-text-only { grid-template-columns: minmax(0, 1fr); }
 
 .project-row .project-preview { aspect-ratio: 527 / 332; }
 
@@ -292,7 +275,7 @@ a:focus-visible {
 }
 
 .inner-grid { gap: 17px; }
-.inner-content { padding: 42px 0 0 clamp(0px, 1.06vw, 16px); }
+.inner-content { padding: 42px 0 0; }
 
 .detail-media {
   display: grid;
@@ -300,6 +283,11 @@ a:focus-visible {
   align-items: end;
   gap: clamp(14px, 2.65vw, 40px);
   max-width: 1071px;
+}
+
+.detail-media.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 644px;
 }
 
 .detail-media .project-preview { aspect-ratio: 644 / 363; }
@@ -334,7 +322,7 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.detail-description { max-width: 1090px; padding: 12px 10px 9px; }
+.detail-description { max-width: 1090px; padding: 12px 0 9px; }
 
 .detail-links {
   display: flex;
@@ -378,8 +366,8 @@ a:focus-visible {
 }
 
 .lightbox-img {
-  max-width: 100%;
-  max-height: 100%;
+  max-width: min(68vw, 1160px);
+  max-height: min(66svh, 760px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -467,8 +455,8 @@ a:focus-visible {
   .detail-media .project-preview + .project-preview { aspect-ratio: 644 / 363; }
   .detail-media .project-preview.is-natural { aspect-ratio: auto; }
   .natural-preview-img { max-height: 70svh; }
+  .lightbox-img { max-width: 100%; max-height: 75svh; }
   .inner-content { padding-top: 18px; }
-  .detail-description { padding-inline: 0; }
 }
 
 @media (max-width: 440px) {

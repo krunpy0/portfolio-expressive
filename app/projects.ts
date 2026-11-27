@@ -49,7 +49,10 @@ export const projects: [Project, ...Project[]] = [
     summary: "A small real-time messenger built while working through The Odin Project.",
     description: "I built Min Messenger to learn how a full-stack chat app fits together. Socket.IO handles live messages, PostgreSQL stores application data through Prisma, and an S3-compatible bucket holds uploads.",
     stack: ["React", "Express", "Socket.IO", "PostgreSQL", "Prisma", "S3"],
-    screenshots: [],
+    screenshots: [
+      { src: "/projects/min-main.png", alt: "Min Messenger main screen with friend search and friends list" },
+      { src: "/projects/min-chat.png", alt: "Min Messenger chat view with video attachments and messages" },
+    ],
   },
   {
     slug: "paracorpse",

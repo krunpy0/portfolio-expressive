@@ -75,17 +75,11 @@ export function Stack() {
 
 export function ProjectPreview({ project, secondary = false }: { project: Project; secondary?: boolean }) {
   const screenshot = project.screenshots[Number(secondary)];
+  if (!screenshot) return null;
 
   return (
     <div className="project-preview" data-project={project.slug}>
-      {screenshot ? (
-        <Image src={publicAsset(screenshot.src)} alt={screenshot.alt} fill />
-      ) : (
-        <div className="project-art">
-          <span>{secondary ? "Stack" : project.label}</span>
-          <strong>{secondary ? project.stack.join(" / ") : project.title}</strong>
-        </div>
-      )}
+      <Image src={publicAsset(screenshot.src)} alt={screenshot.alt} fill />
     </div>
   );
 }

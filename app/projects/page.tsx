@@ -12,7 +12,10 @@ export default function Projects() {
       <div className="projects-grid">
         <div>
           {projects.map((project) => (
-            <article className="project-row" key={project.slug}>
+            <article
+              className={`project-row${project.screenshots.length === 0 ? " is-text-only" : ""}`}
+              key={project.slug}
+            >
               <ProjectPreview project={project} />
               <div>
                 <h2><Link href={`/projects/${project.slug}`}>{project.title}</Link></h2>
