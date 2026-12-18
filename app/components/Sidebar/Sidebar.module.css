@@ -1,0 +1,31 @@
+.profile { min-width: 0; line-height: 1.28; }
+.profile img { width: 100%; height: auto; }
+.avatar, .badge { display: block; width: 100%; }
+.avatar img { transition: filter .16s; }
+.avatar:is(:hover, :focus-visible) img { filter: hue-rotate(225deg) saturate(1.35); }
+.name { margin-top: 2px; font-size: 1.35em; font-weight: 500; }
+.handle { color: #626262; font-size: .84em; text-decoration: none; }
+.nav { display: grid; justify-items: start; gap: 3px; margin: 4px 0; padding: 5px 0; border-block: 1px solid; }
+.badge:active { transform: translate(1px, 1px); }
+.glyphs { display: grid; grid-template-columns: 71fr 84fr 62fr; align-items: center; gap: 4%; margin-top: 4px; }
+@media (min-width: 761px) and (min-height: 660px) {
+  .profile { position: sticky; top: 22px; }
+}
+@media (max-width: 760px) {
+  .profile {
+    display: grid;
+    grid-template-columns: min(24vw, 110px) 1fr auto;
+    align-items: center;
+    gap: 10px 14px;
+    font-size: clamp(14px, 3.6vw, 17px);
+  }
+  .nav { border: none; gap: 8px; }
+  .art { display: flex; align-items: center; grid-column: 1/-1; gap: 14px; }
+  .badge { width: 148px; }
+  .glyphs { width: 103px; margin: 0; }
+  .name { margin: 0; }
+}
+@media (max-width: 360px) {
+  .profile { column-gap: 8px; }
+  .badge { width: 130px; }
+}
