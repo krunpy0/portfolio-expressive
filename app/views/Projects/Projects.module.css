@@ -1,0 +1,38 @@
+.meta, .pager, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.meta { color: #535353; font-size: max(.83em, 14px); margin-bottom: 22px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+  align-items: start;
+}
+
+.gallery > button { cursor: zoom-in; border: 1px solid; }
+.gallery > button:hover { outline: 2px solid var(--accent); }
+.gallery > button img { width: 100%; }
+.portrait > button { justify-self: start; }
+
+.large {
+  width: auto;
+  height: auto;
+  max-width: min(calc(94vw - 10px), 1488px);
+  max-height: 72dvh;
+  margin: 4px auto;
+  border: 1px solid;
+}
+.controls { padding: 4px; font-size: 15px; }
+.pager { margin-top: 2em; padding-top: 16px; border-top: 1px solid; font-size: .95em; }
+@media (max-width: 650px) {
+  .gallery:not(.portrait) { grid-template-columns: 1fr; }
+
+  .controls { font-size: 13px; gap: 4px; }
+}
+@media (max-height: 460px) { .large { max-height: calc(92dvh - 100px); } }
+.gallery[data-slug="f1-notify-bot"] { grid-template-columns: minmax(0, 61fr) minmax(0, 39fr); max-width: 92vh; }
+.gallery[data-slug="moodila"] { grid-template-columns: minmax(0, 78fr) minmax(0, 22fr); max-width: 106vh; }

@@ -1,0 +1,53 @@
+.page {
+  --collage: min(18.8vw, 284px);
+  --profile: clamp(155px, 15.68vw, 237px);
+  --gap: clamp(20px, 2vw, 32px);
+  position: relative;
+  min-height: 100svh;
+  max-width: 1600px;
+  margin: auto;
+  padding: clamp(24px, 3.4vw, 52px) clamp(20px, 3vw, 48px) 28px calc(var(--collage) + var(--gap));
+}
+.inside { --collage: min(4.5vw, 74px); }
+.collage {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--collage);
+  background: url("../../../public/art/side-collage.png") right top / cover no-repeat;
+  pointer-events: none;
+}
+.inside .collage { background-size: 225px auto; background-position: 53% top; background-repeat: repeat-y; opacity: .42; }
+.header { container-type: inline-size; margin-bottom: var(--gap); }
+.home .header { padding-bottom: 22px; border-bottom: 1px solid; }
+.masthead, .detail { font-weight: 400; letter-spacing: -.01em; line-height: 1.14; }
+.masthead { font-size: min(10.42cqw, 128px); white-space: nowrap; }
+.home .masthead { font-size: min(11cqw, 128px); }
+.detail { font-size: min(9.7cqw, 80px); overflow-wrap: anywhere; }
+.header strong {
+  color: var(--accent);
+  font-weight: 800;
+  background: linear-gradient(90deg, #0026ff, #0077ed);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: reveal .2s ease-out;
+}
+.header strong::selection { -webkit-text-fill-color: white; }
+@keyframes reveal { from { opacity: .15; } }
+.columns { display: grid; align-items: start; gap: var(--gap); grid-template-columns: minmax(0, 1fr) var(--profile); }
+.home .columns { grid-template-columns: var(--profile) minmax(0, 1fr); }
+.inside main { grid-area: 1 / 1; }
+.footer, .footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+.footer { justify-content: space-between; margin-top: clamp(34px, 3.5vw, 58px); padding-top: 13px; border-top: 1px solid black; color: #555; font-size: max(.76em, 13px); }
+@media (max-width: 1050px) {
+  .home { --collage: 13vw; }
+}
+@media (max-width: 760px) {
+  .page { --collage: 4vw; padding: 22px 14px 22px calc(var(--collage) + 10px); }
+  .home .collage { background-size: 185px auto; background-position: 51% top; background-repeat: repeat-y; }
+  .columns, .home .columns { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .inside aside { padding-top: 18px; border-top: 1px solid; }
+  .home .header { padding-bottom: 15px; }
+  .footer nav { gap: 12px; }
+}
+.top { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+.top:is(:hover, :focus-visible) { background: var(--accent); color: white; }

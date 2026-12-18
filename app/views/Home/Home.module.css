@@ -1,0 +1,8 @@
+.intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(16px, 2vw, 30px);
+}

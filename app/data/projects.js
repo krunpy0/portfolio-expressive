@@ -1,0 +1,87 @@
+export const projects = [
+  {
+    slug: "moodila",
+    title: "Moodila",
+    year: "2026 — present",
+    role: "personal project",
+    summary: "A mood journal where you can let close friends know how you feel without starting a conversation.",
+    about: "Pick a mood, add a note if you want, and look back through the calendar. Entries start out private. You decide which friends can see each one.",
+    story: "A friend pointed out that on a rough day, tapping an emotion can feel easier than writing a message. That became the starting point for Moodila.",
+    technical: "I built the friends feed around a simple rule. A post only appears if the friendship is confirmed and the author has shared that entry with the reader. The Go API checks both conditions when it queries PostgreSQL, before it paginates the results.",
+    stack: ["Go (Gin)", "React", "PostgreSQL", "S3"],
+    url: "https://moodila.krunpy.ru",
+    portrait: true,
+    shots: [
+      ["moodila-home.png", "Moodila dashboard with quick mood check-in and recent entries"],
+      ["moodila-calendar.png", "Mobile calendar showing daily mood entries"],
+    ],
+  },
+  {
+    slug: "company-search",
+    title: "Company Search",
+    year: "2026",
+    role: "personal project",
+    summary: "Look up a Russian company by name, INN or OGRN and ask questions about its public records.",
+    about: "Company Search brings registration details and public records together on one page. You can open the original sources or ask the built-in assistant a follow-up question.",
+    story: "I wanted to make it easier to tell companies with similar names apart and check where each piece of information came from.",
+    technical: "The Go backend gathers data from DaData and public registries. In the Next.js interface, company details sit alongside sources and update dates so you can check the records behind an answer.",
+    stack: ["Go (Gin)", "Next.js", "TypeScript", "PostgreSQL"],
+    shots: [
+      ["company-landing.png", "Company lookup by name, tax ID or registration number"],
+      ["company-chat.png", "Company Search assistant with recent conversations"],
+    ],
+  },
+  {
+    slug: "min-messenger",
+    title: "Min Messenger",
+    year: "2025",
+    role: "course project",
+    summary: "A real-time chat app I built while working through The Odin Project.",
+    about: "Find a friend by username, add them to your list and start a private conversation. Chats support messages and file attachments.",
+    story: "I wanted to understand what happens between hitting send in one browser and seeing the message pop up in another.",
+    technical: "I used Socket.IO to deliver messages to connected clients. Express handles authentication, Prisma writes the chat history to PostgreSQL, and uploads go to S3-compatible storage.",
+    stack: ["React", "Express", "Socket.IO", "Prisma", "PostgreSQL", "S3"],
+    shots: [
+      ["min-main.png", "Min Messenger friend search and friends list"],
+      ["min-chat.png", "A conversation with shared video clips"],
+    ],
+  },
+  {
+    slug: "paracorpse",
+    title: "Paracorpse",
+    year: "2026",
+    role: "band website",
+    summary: "A home for Paracorpse’s news, band lineup and open calls for new members.",
+    about: "A scrolling introduction leads into the band’s news and member profiles. Visitors can also find out how to join.",
+    story: "To give the band a recognizable landing page, I used the first screen as a band poster and kept practical information a scroll away.",
+    technical: "I built the interface in React and TypeScript, tied the intro animation to scroll position and added an admin panel so the band can edit its content.",
+    stack: ["React", "TypeScript", "Vite"],
+    url: "https://krunpy0.github.io/paracorpse/",
+    shots: [
+      ["paracorpse-members.png", "Paracorpse member portraits and biographies"],
+      ["paracorpse-hero.png", "Paracorpse opening title"],
+    ],
+  },
+  {
+    slug: "f1-notify-bot",
+    title: "F1 Notify Bot",
+    year: "2026",
+    role: "contributor",
+    summary: "A Telegram bot that sends Formula 1 schedules and reminders for practice, qualifying and races.",
+    about: "Pick the sessions you follow and choose how early you want a reminder. The bot sends schedule updates and race results directly in Telegram.",
+    story: "I worked on the parts you see in a chat, including circuit outlines, race covers and result cards. I also worked on getting reminders out reliably.",
+    technical: "I used Pillow to render race cards and added caching for completed races. I also worked on the delivery queue and fixed a bug that could send duplicate reminders when workers ran at the same time.",
+    stack: ["Python", "aiogram", "Pillow", "PostgreSQL"],
+    url: "https://t.me/notifyf1_bot",
+    repo: "https://github.com/il1mated/f1-notify-bot",
+    portrait: true,
+    shots: [
+      ["yas-marina.png", "Abu Dhabi Grand Prix cover with the Yas Marina circuit outline"],
+      ["telegram.png", "F1 Notify Bot schedule and reminder controls in Telegram"],
+    ],
+  },
+];
+
+export function projectNumber(index) {
+  return [index + 1, projects.length].map(n => String(n).padStart(2, "0")).join(" / ");
+}
