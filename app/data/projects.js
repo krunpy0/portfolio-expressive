@@ -13,7 +13,10 @@ export const projects = [
     portrait: true,
     shots: [
       ["moodila-home.png", "Moodila dashboard with quick mood check-in and recent entries"],
+      ["moodila-entry-editor.png", "Writing a mood entry on mobile"],
+      ["moodila-friends-feed.png", "Mood entries shared by friends"],
       ["moodila-calendar.png", "Mobile calendar showing daily mood entries"],
+      ["moodila-analytics-insights.png", "Mood trends and insights"],
     ],
   },
   {
