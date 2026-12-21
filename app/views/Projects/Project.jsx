@@ -53,12 +53,13 @@ export default function Project({ slug }) {
     <Layout title={project.title}>
       <div className={styles.meta}>
         <Link prefetch={false} href="/projects">← all projects</Link>
-        <span>{projectNumber(index)} · {project.year} · {project.role}</span>
+        <span>{projectNumber(index)} · {project.year}</span>
       </div>
       <Gallery project={project} key={slug} />
       <article className="prose">
         <ProjectLinks project={project} />
         <section><h2 className="section-title">About the project:</h2><p>{project.about}</p></section>
+        <section><h2 className="section-title">My role:</h2><p>{project.role}</p></section>
         <section><h2 className="section-title">{project.role === "contributor" ? "My contribution:" : "Why I built it:"}</h2><p>{project.story}</p></section>
         <section><h2 className="section-title">Under the hood:</h2><p>{project.technical}</p></section>
         <section><h2 className="section-title">Stack:</h2><p>{project.stack.join(" / ")}</p></section>
