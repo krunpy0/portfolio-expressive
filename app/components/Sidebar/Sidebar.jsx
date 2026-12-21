@@ -1,7 +1,7 @@
 "use client";
 
 import { asset } from "../../asset";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Window from "../Window";
@@ -35,13 +35,32 @@ export default function Sidebar() {
           {["orbit", "eye", "star"].map(icon => <img key={icon} src={asset(`/art/glyph-${icon}.png`)} alt="" />)}
         </div>
       </div>
-      {open && <Window title="uninstall.exe" onClose={() => setOpen(false)}>
-        <div className="message">
-          <p>Nice try. I’m just a website.</p>
-          <p>Your browser is safe.</p>
-          <button className="bevel" onClick={() => setOpen(false)}>OK</button>
-        </div>
-      </Window>}
+      {open && <UninstallDialog onClose={() => setOpen(false)} />}
     </aside>
+  );
+}
+
+function UninstallDialog({ onClose }) {
+  const [progress, setProgress] = useState(0);
+  const done = progress === 100;
+
+  useEffect(() => {
+    if (progress === 100) return;
+    const timer = setTimeout(() => setProgress(progress + 4), progress === 96 ? 750 : 85);
+    return () => clearTimeout(timer);
+  }, [progress]);
+
+  return (
+    <Window title="uninstall.exe" onClose={onClose}>
+      <div className="message">
+        <p role="status">{done ? "1 tab refused to close." : "Uninstalling Google Chrome..."}</p>
+        {done ? <p>This one.</p> : (
+          <div className={styles.track} role="progressbar" aria-label="Uninstalling Google Chrome" aria-valuenow={progress}>
+            <div style={{ width: progress + "%" }} />
+          </div>
+        )}
+        <button className="bevel" onClick={onClose}>{done ? "OK" : "Cancel"}</button>
+      </div>
+    </Window>
   );
 }

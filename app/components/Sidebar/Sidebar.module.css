@@ -29,3 +29,15 @@
   .profile { column-gap: 8px; }
   .badge { width: 130px; }
 }
+
+.track {
+  margin-top: .6em;
+  height: 1.1em;
+  padding: 2px;
+  border: 2px inset #eee;
+  background: #ccc;
+}
+.track > div {
+  height: 100%;
+  background: repeating-linear-gradient(to right, #000080 0 8px, transparent 8px 10px);
+}
